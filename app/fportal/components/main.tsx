@@ -74,8 +74,12 @@ export default function Main({ handleLogin }: MainProp) {
   // Capture and handle keyboard events
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+      const target = e.target;
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement
+      ) {
         return;
       }
       if (e.key === "Escape") {
@@ -183,9 +187,9 @@ export default function Main({ handleLogin }: MainProp) {
     let lastFeeds: FullFeed[] = [];
     freshRss
       .getFeedsFull()
-      .then((newFeeds) => {
-        lastFeeds = newFeeds;
-        setFeeds(newFeeds);
+      .then((fullFeeds) => {
+        lastFeeds = fullFeeds;
+        setFeeds(fullFeeds);
         intervalId = setInterval(
           () => {
             console.debug("Trigger refresh");

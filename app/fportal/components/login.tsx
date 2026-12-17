@@ -20,19 +20,19 @@ export default function LoginForm({ handleLogin }: LoginFormProps) {
     event.preventDefault();
     setLoading(true);
     const data = new FormData(event.currentTarget);
-    let apiLocation = data.get("location");
+    const location = data.get("location");
     const user = data.get("user");
     const password = data.get("password");
-    if (!user || !apiLocation || !password) {
+    if (typeof user !== "string" || typeof location !== "string" || typeof password !== "string") {
       setLoginError("Fill all fields");
       setLoading(false);
       return;
     }
-    apiLocation = (apiLocation as string).replace(/\/+$/, "").trim();
+    const apiLocation = location.replace(/\/+$/, "").trim();
     freshRss.base = `${apiLocation}/api/greader.php/`;
     setLoginError(undefined);
     freshRss
-      .login((user as string).trim(), (password as string).trim())
+      .login(user.trim(), password.trim())
       .then((result) => {
         console.debug("login", result);
         if (result) {

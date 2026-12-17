@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { wColors, isWidgetList, type WidgetList, type WidgetType } from "./interfaces";
 
+const cloneWidgets = ([a, b, c]: WidgetList): WidgetList => [[...a], [...b], [...c]];
+
 function getWidgetsFromStorage(): WidgetList {
   const sFRWidgets = localStorage.getItem("FRWidgets");
   if (!sFRWidgets) {
@@ -24,7 +26,7 @@ export default function useWidgetStore() {
   const [widgets, setWidgets] = useState<WidgetList>(getWidgetsFromStorage);
 
   const saveWidgets = (newWidgets: WidgetList) => {
-    const deep: WidgetList = newWidgets.map((col) => [...col]) as WidgetList;
+    const deep = cloneWidgets(newWidgets);
     localStorage.setItem("FRWidgets", JSON.stringify(deep));
     setWidgets(deep);
   };
@@ -72,7 +74,7 @@ export default function useWidgetStore() {
       return; // no-op
     }
     const w = widgets[fromCol][fromIdx];
-    const newWidgets: WidgetList = widgets.map((col) => [...col]) as WidgetList;
+    const newWidgets = cloneWidgets(widgets);
     newWidgets[fromCol].splice(fromIdx, 1);
     newWidgets[toCol].splice(toIndex, 0, w);
     saveWidgets(newWidgets);

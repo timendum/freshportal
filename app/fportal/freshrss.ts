@@ -1,5 +1,3 @@
-/* eslint @typescript-eslint/no-unsafe-member-access: "off", @typescript-eslint/no-unsafe-assignment: "off", @typescript-eslint/no-explicit-any: "off" */
-
 interface Feed {
   id: string;
   title: string;
@@ -33,6 +31,44 @@ interface FeedContent {
   timestampUsec: string;
   canonical: FeedContentCanonical[];
   summary: FeedContentSummary;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function isUnreadFeed(value: unknown): value is UnreadFeed {
+  return (
+    isRecord(value) &&
+    typeof value.id === "string" &&
+    typeof value.count === "number" &&
+    typeof value.newestItemTimestampUsec === "string"
+  );
+}
+
+function isFullFeed(value: Feed): value is FullFeed {
+  return (
+    isRecord(value) &&
+    typeof value.unread === "number" &&
+    typeof value.newestItemTimestampUsec === "string"
+  );
+}
+
+function isFeedContent(value: unknown): value is FeedContent {
+  if (!isRecord(value)) {
+    return false;
+  }
+  return (
+    typeof value.id === "string" &&
+    typeof value.title === "string" &&
+    typeof value.timestampUsec === "string" &&
+    Array.isArray(value.categories) &&
+    value.categories.every((c) => typeof c === "string") &&
+    Array.isArray(value.canonical) &&
+    value.canonical.every((c) => isRecord(c) && typeof c.href === "string") &&
+    isRecord(value.summary) &&
+    typeof value.summary.content === "string"
+  );
 }
 
 interface FreshRss {
@@ -151,7 +187,11 @@ const freshRss: FreshRss = {
   },
   getContent: async function (id, limit, c) {
     const resp = await request("reader/api/0/stream/contents/" + id, { n: limit, c });
-    return resp["items"] as FeedContent[];
+    const items: unknown = resp["items"];
+    if (!Array.isArray(items) || !items.every(isFeedContent)) {
+      throw new Error("Unexpected feed content response");
+    }
+    return items;
   },
   markReadItems: async function (ids) {
     try {
@@ -194,22 +234,28 @@ const freshRss: FreshRss = {
   },
   getUnreads: async function () {
     const resp = await request("reader/api/0/unread-count");
-    return resp["unreadcounts"] as UnreadFeed[];
+    const counts: unknown = resp["unreadcounts"];
+    if (!Array.isArray(counts) || !counts.every(isUnreadFeed)) {
+      throw new Error("Unexpected unread counts response");
+    }
+    return counts;
   },
   getFeedsFull: async function () {
     const [feedList, unreadList] = await Promise.all([freshRss.getFeeds(), freshRss.getUnreads()]);
-    const feeds = feedList as FullFeed[];
     const unreadMap = new Map(unreadList.map((u) => [u.id, u]));
-    for (const feed of feeds) {
+    const feeds = feedList.map((feed): Feed | FullFeed => {
       const unread = unreadMap.get(feed.id);
-      if (unread) {
-        feed.unread = unread.count;
-        feed.newestItemTimestampUsec = unread.newestItemTimestampUsec;
-      } else {
+      if (!unread) {
         console.error("Unread not found for ", feed.id);
+        return feed;
       }
-    }
-    return feeds;
+      return {
+        ...feed,
+        unread: unread.count,
+        newestItemTimestampUsec: unread.newestItemTimestampUsec
+      };
+    });
+    return feeds.filter(isFullFeed);
   }
 };
 
@@ -251,7 +297,7 @@ async function request(
     params["output"] = "json";
   }
   for (const [key, value] of Object.entries(params)) {
-    if (value instanceof Array) {
+    if (Array.isArray(value)) {
       for (const v of value) {
         url.searchParams.append(key, String(v));
       }
@@ -261,7 +307,7 @@ async function request(
   }
   const formData = new URLSearchParams();
   for (const [key, value] of Object.entries(data)) {
-    if (value instanceof Array) {
+    if (Array.isArray(value)) {
       for (const v of value) {
         if (typeof v === "string") {
           formData.append(key, v);

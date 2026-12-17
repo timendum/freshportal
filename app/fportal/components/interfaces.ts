@@ -27,15 +27,25 @@ type HandleCommandType = (cmd: Command) => void;
 
 type WidgetList = [WidgetType[], WidgetType[], WidgetType[]];
 
-function isWidgetType(val: unknown): val is WidgetType {
-  if (typeof val !== "object" || val === null) return false;
-  const obj = val as Record<string, unknown>;
+function isRecord(val: unknown): val is Record<string, unknown> {
+  return typeof val === "object" && val !== null;
+}
+
+function isWidgetColor(val: unknown): val is (typeof wColors)[number] {
+  return wColors.some((c) => c === val);
+}
+
+function isWidgetWType(val: unknown): val is (typeof wTypes)[number] {
+  return wTypes.some((t) => t === val);
+}
+
+function isWidgetType(obj: unknown): obj is WidgetType {
+  if (!isRecord(obj)) return false;
   return (
     typeof obj.id === "string" &&
-    typeof obj.color === "string" &&
-    wColors.includes(obj.color as (typeof wColors)[number]) &&
+    isWidgetColor(obj.color) &&
     (obj.sizeLimit === undefined || (typeof obj.sizeLimit === "number" && obj.sizeLimit > 0)) &&
-    (obj.wType === undefined || wTypes.includes(obj.wType as (typeof wTypes)[number]))
+    (obj.wType === undefined || isWidgetWType(obj.wType))
   );
 }
 
@@ -66,5 +76,6 @@ export {
   type Command,
   type HandleCommandType,
   type WidgetList,
-  isWidgetList
+  isWidgetList,
+  isRecord
 };

@@ -5,8 +5,8 @@ const refreshUnread = async (feeds: FullFeed[], widgets: WidgetType[]) => {
   const count = countUnread(feeds, widgets);
   updateTitle(count);
 
-  const link = document.querySelector("link[type='image/x-icon']") as HTMLLinkElement;
-  if (!link) {
+  const link = document.querySelector("link[type='image/x-icon']");
+  if (!link || !(link instanceof HTMLLinkElement)) {
     return;
   }
   if (!link.dataset.originalUrl) {
@@ -36,7 +36,10 @@ const updateTitle = (count: number) => {
 };
 
 const getCanvas = (): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } | null => {
-  const canvas = document.getElementById("faviconc") as HTMLCanvasElement;
+  const canvas = document.getElementById("faviconc");
+  if (!canvas || !(canvas instanceof HTMLCanvasElement)) {
+    return null;
+  }
   canvas.width = 32;
   canvas.height = 32;
   const ctx = canvas.getContext("2d");
@@ -86,11 +89,11 @@ const loadImage = (src: string): Promise<HTMLImageElement> => {
   }
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.onload = () => {
+    img.addEventListener("load", () => {
       blankImg = img;
       resolve(img);
-    };
-    img.onerror = reject;
+    });
+    img.addEventListener("error", reject);
     img.src = src;
   });
 };

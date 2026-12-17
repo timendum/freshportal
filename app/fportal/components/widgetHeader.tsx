@@ -20,15 +20,24 @@ export default function WidgetHeader({
 }: WidgetHeaderProp) {
   const { setHoveredComponent } = React.useContext<HoverContextType>(HoverContext);
   const ref = React.useRef<HTMLDivElement>(null);
-  const hoverableComponent = {
-    handleKeyboardEvent: (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() == "r") {
-        handleCommand({ name: "readAll", data: event.shiftKey ? undefined : "current" });
-      } else if (event.key.toLowerCase() == "c") {
-        handleCommand({ name: "toggleCollapse" });
+  // Keep hoverableComponent stable: a changing identity re-runs the effect below,
+  // whose cleanup would reset the hovered component (e.g. a WidgetLink) to null.
+  const commandRef = React.useRef(handleCommand);
+  React.useEffect(() => {
+    commandRef.current = handleCommand;
+  }, [handleCommand]);
+  const hoverableComponent = React.useMemo(
+    () => ({
+      handleKeyboardEvent: (event: KeyboardEvent) => {
+        if (event.key.toLowerCase() == "r") {
+          commandRef.current({ name: "readAll", data: event.shiftKey ? undefined : "current" });
+        } else if (event.key.toLowerCase() == "c") {
+          commandRef.current({ name: "toggleCollapse" });
+        }
       }
-    }
-  };
+    }),
+    []
+  );
 
   React.useEffect(() => {
     if (ref.current?.matches(":hover")) {
@@ -37,8 +46,7 @@ export default function WidgetHeader({
     return () => {
       setHoveredComponent(null);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isCollapsed]); // setHoveredComponent and hoveredComponent make no sense here
+  }, [hoverableComponent, setHoveredComponent]);
   return (
     <div
       className="flex md:px-1 dark:text-zinc-300"

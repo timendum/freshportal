@@ -1,11 +1,27 @@
 import React from "react";
-import { WidgetList } from "./interfaces";
+import { isRecord, isWidgetList, WidgetList } from "./interfaces";
 
 interface LocalStoragePerf {
   widgets?: WidgetList;
   session?: string;
   base?: string;
   theme?: string;
+}
+
+function isOptionalString(val: unknown): val is string | undefined {
+  return val === undefined || typeof val === "string";
+}
+
+// Lenient on purpose: unknown keys are allowed and every field is optional.
+function isLocalStoragePerf(val: unknown): val is LocalStoragePerf {
+  if (!isRecord(val)) return false;
+  const obj = val;
+  return (
+    (obj.widgets === undefined || isWidgetList(obj.widgets)) &&
+    isOptionalString(obj.session) &&
+    isOptionalString(obj.base) &&
+    isOptionalString(obj.theme)
+  );
 }
 interface ExpImpProps {
   isOpen: boolean;
@@ -29,7 +45,14 @@ export default function ExpImp({ isOpen, doReset }: ExpImpProps) {
   const localData: LocalStoragePerf = {};
   let ld = localStorage.getItem("FRWidgets");
   if (ld) {
-    localData.widgets = JSON.parse(ld) as WidgetList;
+    try {
+      const widgets: unknown = JSON.parse(ld);
+      if (isWidgetList(widgets)) {
+        localData.widgets = widgets;
+      }
+    } catch {
+      // Corrupt stored widgets are left out of the export.
+    }
   }
   ld = localStorage.getItem("FRSession");
   if (ld) {
@@ -50,7 +73,11 @@ export default function ExpImp({ isOpen, doReset }: ExpImpProps) {
     const jsontxt = data.get("jsontxt");
     if (typeof jsontxt !== "string") return;
     try {
-      const jsonv = JSON.parse(jsontxt) as Partial<LocalStoragePerf>;
+      const jsonv: unknown = JSON.parse(jsontxt);
+      if (!isLocalStoragePerf(jsonv)) {
+        alert("Invalid data");
+        return;
+      }
       if (jsonv.widgets) {
         localStorage.setItem("FRWidgets", JSON.stringify(jsonv.widgets));
       }

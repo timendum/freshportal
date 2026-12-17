@@ -19,9 +19,9 @@ export default function useWidgetRows(
     const c = pag.length > 0 ? pag[pag.length - 1] : "";
     freshRss
       .getContent(feed.id, sizeLimit, c)
-      .then(function (rows) {
-        if (rows.length < 1) {
-          rows = [
+      .then(function (feedContents) {
+        if (feedContents.length < 1) {
+          setRows([
             {
               id: `empty-rows-${feed.id}`,
               title: "No content found",
@@ -30,9 +30,9 @@ export default function useWidgetRows(
               canonical: [],
               summary: { content: `FreshRSS found no entries for feed ${feed.id}` }
             }
-          ];
+          ]);
         }
-        return setRows(rows);
+        return setRows(feedContents);
       })
       .catch((error) => console.error("getContent error", error));
   }, [feed, pag, sizeLimit, isCollapsed]);

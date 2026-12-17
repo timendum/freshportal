@@ -34,7 +34,7 @@ export default function AddWidget({ feeds, isOpen, addWidget, skip }: AddWidgetP
   };
   const filteredFeeds = feeds
     .filter((f) => !skip.includes(f.id))
-    .sort((a, b) => a.title.localeCompare(b.title));
+    .toSorted((a, b) => a.title.localeCompare(b.title));
   return (
     <dialog
       ref={ref}

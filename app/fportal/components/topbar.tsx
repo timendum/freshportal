@@ -42,7 +42,7 @@ export default function Topbar({
   return (
     <div className="flex bg-slate-700 px-2 py-1 text-white shadow-xs lg:px-4 lg:py-2 dark:text-gray-200 dark:shadow-slate-700">
       <h1 className="grow align-text-bottom text-xl">
-        {!!isLoggedIn && freshRss.base && (
+        {isLoggedIn && freshRss.base && (
           <a
             href={freshRss.base.substring(0, freshRss.base.length - 16)}
             title="Open FreshRSS"
@@ -63,7 +63,7 @@ export default function Topbar({
         <div className="dark:hidden">{faMoon}</div>
         <div className="hidden dark:inline-block">{faSun}</div>
       </button>
-      {!!isLoggedIn && (
+      {isLoggedIn && (
         <Button
           onClick={() => setAddWidget(true)}
           icon={faSquarePlus}
@@ -77,7 +77,7 @@ export default function Topbar({
         text="Export"
         tooltip="Export or import configuration"
       />
-      {!!isLoggedIn && (
+      {isLoggedIn && (
         <Button
           onClick={() => {
             freshRss

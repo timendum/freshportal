@@ -25,9 +25,6 @@ export default function WidgetLink({ row, wType, toggleReadLink }: WidgetLinkPro
     toggleReadLink(row.id);
   };
 
-  // This workaround to ensure that the latest toggleReadLink is called,
-  // even after a re-render (caused by a previous toggleReadLink for example),
-  // because a stale hoverableComponent is used if the mouse is not moved after a render.
   const handlerRef = React.useRef<(event: KeyboardEvent) => void>(() => {});
   React.useEffect(() => {
     handlerRef.current = (event: KeyboardEvent) => {

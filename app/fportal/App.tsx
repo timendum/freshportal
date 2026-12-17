@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, Component, type ReactNode } from "react";
+import { useState, useEffect, useRef, useCallback, Component, type ReactNode } from "react";
 
 import Loading from "./components/loading";
 import Main from "./components/main";
@@ -46,7 +46,7 @@ function DragSafeMain({ handleLogin }: { handleLogin: (v: boolean | undefined) =
   // Debounce so a burst of errors from a single drop triggers one remount.
   const pendingRef = useRef(false);
 
-  const requestRemount = () => {
+  const requestRemount = useCallback(() => {
     if (pendingRef.current) return;
     pendingRef.current = true;
     // Defer to a microtask so React finishes its current (failing) commit first.
@@ -54,7 +54,7 @@ function DragSafeMain({ handleLogin }: { handleLogin: (v: boolean | undefined) =
       pendingRef.current = false;
       setRemountKey((k) => k + 1);
     });
-  };
+  }, []);
 
   useEffect(() => {
     const onError = (e: ErrorEvent) => {
@@ -65,7 +65,7 @@ function DragSafeMain({ handleLogin }: { handleLogin: (v: boolean | undefined) =
     };
     window.addEventListener("error", onError);
     return () => window.removeEventListener("error", onError);
-  }, []);
+  }, [requestRemount]);
 
   return (
     <RemountBoundary key={remountKey} onCrash={requestRemount}>
