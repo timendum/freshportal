@@ -77,7 +77,7 @@ export default function ExpImp({ isOpen, doReset }: ExpImpProps) {
         if (event.target === ref.current) doReset(false);
       }}
       onClose={() => doReset(false)}
-      className="mx-auto mt-20 w-4/5 rounded-xl border border-gray-800 bg-white p-4 shadow-lg backdrop:bg-neutral-400/50 dark:bg-gray-600 dark:shadow-slate-700 md:w-3/5 lg:w-1/2"
+      className="mx-auto mt-20 w-4/5 rounded-xl border border-gray-800 bg-white p-4 shadow-lg backdrop:bg-neutral-400/50 md:w-3/5 lg:w-1/2 dark:bg-gray-600 dark:shadow-slate-700"
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <h4 className="text-lg dark:text-gray-200">Export and import</h4>

@@ -66,7 +66,7 @@ export default function WidgetPagination({ pag, oldest, setContinuation }: Widge
     );
   }
   return (
-    <nav className="dark:border-zinc-400 border-t border-slate-500 dark:text-zinc-400">
+    <nav className="border-t border-slate-500 dark:border-zinc-400 dark:text-zinc-400">
       <ul className="mx-auto grid grid-cols-9 md:px-1 md:py-1 lg:px-2">
         {makeButton("-")}
         {pag.length > 4 && makeButton(0)}

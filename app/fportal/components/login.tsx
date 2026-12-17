@@ -89,7 +89,7 @@ export default function LoginForm({ handleLogin }: LoginFormProps) {
             )}
             <button
               type="submit"
-              className="btn-primary w-full bg-blue-800 px-7 py-3 text-sm font-medium leading-snug text-slate-200"
+              className="btn-primary w-full bg-blue-800 px-7 py-3 text-sm leading-snug font-medium text-slate-200"
               disabled={loading}
             >
               Sign In

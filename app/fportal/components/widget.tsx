@@ -124,8 +124,7 @@ export default function Widget({
       )}
       <div className="bg-zinc-100 dark:bg-zinc-800">
         <div
-          className={`transition-all motion-reduce:transition-none duration-400 ease-in-out 
-          ${isCollapsed ? "max-h-0 overflow-hidden" : "max-h-screen"}`}
+          className={`transition-all duration-400 ease-in-out motion-reduce:transition-none ${isCollapsed ? "max-h-0 overflow-hidden" : "max-h-screen"}`}
         >
           {rows.length < 1 && <Loading />}
           {rows.length > 0 && (

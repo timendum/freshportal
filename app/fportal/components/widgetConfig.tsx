@@ -19,7 +19,7 @@ export default function WidgetConfig({ size, wType, color, handleCommand }: Widg
   };
   return (
     <form
-      className="dark:border-zinc-400 border-b border-slate-500 bg-zinc-800 p-3 dark:bg-black"
+      className="border-b border-slate-500 bg-zinc-800 p-3 dark:border-zinc-400 dark:bg-black"
       onReset={handleReset}
       onSubmit={handleSave}
     >
@@ -68,7 +68,7 @@ export default function WidgetConfig({ size, wType, color, handleCommand }: Widg
             Reset
           </button>
           <button
-            className="btn-primary mx-2 bg-blue-800 px-1  text-slate-200 md:px-2"
+            className="btn-primary mx-2 bg-blue-800 px-1 text-slate-200 md:px-2"
             type="submit"
           >
             Save

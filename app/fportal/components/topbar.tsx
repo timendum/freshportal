@@ -16,9 +16,9 @@ function Button({ onClick, icon, text, tooltip }: CustomButtonProps) {
       type="button"
       onClick={onClick}
       title={tooltip}
-      className="btn-primary inline-block px-2 text-xs font-medium leading-tight lg:px-5"
+      className="btn-primary inline-block px-2 text-xs leading-tight font-medium lg:px-5"
     >
-      <div className="pr-1 lg:pr-2 faIcon">{icon}</div>
+      <div className="faIcon pr-1 lg:pr-2">{icon}</div>
       {text}
     </button>
   );
@@ -40,7 +40,7 @@ export default function Topbar({
   toggleDark
 }: TopbarProp) {
   return (
-    <div className="flex bg-slate-700 px-2 py-1 text-white shadow-xs dark:text-gray-200 dark:shadow-slate-700 lg:px-4 lg:py-2">
+    <div className="flex bg-slate-700 px-2 py-1 text-white shadow-xs lg:px-4 lg:py-2 dark:text-gray-200 dark:shadow-slate-700">
       <h1 className="grow align-text-bottom text-xl">
         {!!isLoggedIn && freshRss.base && (
           <a

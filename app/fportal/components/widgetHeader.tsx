@@ -41,7 +41,7 @@ export default function WidgetHeader({
   }, [isCollapsed]); // setHoveredComponent and hoveredComponent make no sense here
   return (
     <div
-      className="flex dark:text-zinc-300 md:px-1"
+      className="flex md:px-1 dark:text-zinc-300"
       ref={ref}
       onMouseEnter={() => {
         setHoveredComponent(hoverableComponent);
@@ -97,14 +97,14 @@ export default function WidgetHeader({
       <button
         type="button"
         ref={handleRef}
-        className="btn-primary md:px-1 lg:px-1.5 text-xs cursor-move"
+        className="btn-primary cursor-move text-xs md:px-1 lg:px-1.5"
         title="Drag to move this widget"
       >
         {faUpDownLeftRight}
       </button>
       <button
         type="button"
-        className="btn-primary md:px-1 lg:px-1.5 text-xs"
+        className="btn-primary text-xs md:px-1 lg:px-1.5"
         title="Configure this widget"
         onClick={() => {
           handleCommand({ name: "toggleConfiguring" });
@@ -115,7 +115,7 @@ export default function WidgetHeader({
       <button
         type="button"
         title="Remove this widget"
-        className="btn-primary md:px-1 lg:px-1.5 text-xs"
+        className="btn-primary text-xs md:px-1 lg:px-1.5"
         onClick={() => {
           handleCommand({ name: "remove" });
         }}
