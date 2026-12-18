@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { freshRss, type FeedContent, type FullFeed } from "../freshrss";
+import * as freshRss from "../freshrss";
+import type { FeedContent, FullFeed } from "../freshrss";
 
 const READ_TAG = "user/-/state/com.google/read";
 

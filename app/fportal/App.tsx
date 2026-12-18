@@ -5,7 +5,7 @@ import Main from "./components/main";
 import MainLogin from "./components/mainLogin";
 
 import { darkPreference } from "./components/interfaces";
-import { freshRss } from "./freshrss";
+import * as freshRss from "./freshrss";
 import { DragDropProvider } from "@dnd-kit/react";
 
 /**
@@ -81,18 +81,20 @@ export default function App() {
       document.body.classList.add("dark");
     }
     try {
-      freshRss.session = localStorage.getItem("FRSession");
-      freshRss.base = localStorage.getItem("FRHost");
+      freshRss.setSession(localStorage.getItem("FRSession"));
+      freshRss.setBase(localStorage.getItem("FRHost"));
     } catch (err) {
       console.log(err);
     }
     freshRss.isLoggedIn().then(setLoggedIn).catch(console.log);
   }, []);
   useEffect(() => {
-    if (isLoggedIn && freshRss.session && freshRss.base) {
+    const session = freshRss.getSession();
+    const base = freshRss.getBase();
+    if (isLoggedIn && session && base) {
       try {
-        localStorage.setItem("FRSession", freshRss.session);
-        localStorage.setItem("FRHost", freshRss.base);
+        localStorage.setItem("FRSession", session);
+        localStorage.setItem("FRHost", base);
       } catch (err) {
         console.warn(err);
       }

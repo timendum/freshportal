@@ -4,7 +4,8 @@ import { useDroppable, useDragDropMonitor } from "@dnd-kit/react";
 
 import { HoverableComponent } from "../HoverContext";
 import { HoverContext } from "../HoverProvider";
-import { freshRss, type FullFeed } from "../freshrss";
+import * as freshRss from "../freshrss";
+import type { FullFeed } from "../freshrss";
 import AddWidget from "./addWidget";
 import ExpImp from "./expimp";
 import { refreshUnread } from "./iconHandler";

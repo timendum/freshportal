@@ -1,5 +1,5 @@
 import React from "react";
-import { freshRss } from "../freshrss";
+import * as freshRss from "../freshrss";
 import type { HandleStateChangeType } from "./interfaces";
 import { faSun, faMoon, faFileExport, faSquarePlus, faRightFromBracket } from "./icons";
 
@@ -39,12 +39,13 @@ export default function Topbar({
   setExpImp,
   toggleDark
 }: TopbarProp) {
+  const base = freshRss.getBase();
   return (
     <div className="flex bg-slate-700 px-2 py-1 text-white shadow-xs lg:px-4 lg:py-2 dark:text-gray-200 dark:shadow-slate-700">
       <h1 className="grow align-text-bottom text-xl">
-        {isLoggedIn && freshRss.base && (
+        {isLoggedIn && base && (
           <a
-            href={freshRss.base.substring(0, freshRss.base.length - 16)}
+            href={base.substring(0, base.length - 16)}
             title="Open FreshRSS"
             target="_blank"
             rel="noreferrer"
