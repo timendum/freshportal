@@ -1,5 +1,5 @@
 import React from "react";
-import { freshRss } from "../freshrss";
+import * as freshRss from "../freshrss";
 import { type HandleStateChangeType } from "./interfaces";
 
 interface LoginFormProps {
@@ -29,7 +29,7 @@ export default function LoginForm({ handleLogin }: LoginFormProps) {
       return;
     }
     const apiLocation = location.replace(/\/+$/, "").trim();
-    freshRss.base = `${apiLocation}/api/greader.php/`;
+    freshRss.setBase(`${apiLocation}/api/greader.php/`);
     setLoginError(undefined);
     freshRss
       .login(user.trim(), password.trim())
@@ -56,7 +56,7 @@ export default function LoginForm({ handleLogin }: LoginFormProps) {
             <h2 className="mb-5 ml-1 text-lg dark:text-gray-200">Login</h2>
             <div className="mb-6">
               <input
-                type="url"
+                type="text"
                 className="input-primary block w-full bg-clip-padding px-4 py-2 text-xl"
                 placeholder="Username"
                 name="user"
